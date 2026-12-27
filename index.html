@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ML-69 Lab">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>ML-69 Lab</title>
+<style>
+:root{--bg:#090d18;--panel:#111827;--panel2:#172235;--line:#26364d;--txt:#eef4ff;--muted:#9aabc4;--green:#54e0a1;--cyan:#65c9f4;--gold:#f6c96a;--red:#ff8585}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#15233a 0,#090d18 48%);color:var(--txt);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{padding:22px 18px 14px;position:sticky;top:0;background:#090d18eF;backdrop-filter:blur(18px);z-index:5;border-bottom:1px solid #26364d}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#53e2a1,#3aa9d8);display:grid;place-items:center;color:#07131a;font-weight:900;font-size:18px;box-shadow:0 8px 24px #38c99530}.brand h1{font-size:19px;margin:0;letter-spacing:.3px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+main{padding:16px 15px 100px;max-width:760px;margin:auto}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.4px;color:var(--green);font-weight:800}.hero{padding:17px 2px 20px}.hero h2{font-size:27px;line-height:1.12;margin:8px 0}.hero p{color:var(--muted);line-height:1.5;margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:linear-gradient(150deg,#172337,#101827);border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:0 10px 30px #0002}.metric small{color:var(--muted);display:block;font-size:11px}.metric strong{display:block;font-size:25px;margin-top:7px;letter-spacing:-.6px}.metric em{font-style:normal;color:var(--green);font-size:11px}
+.section{margin-top:20px}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:0 2px 10px}.section h3{font-size:16px;margin:0}.sectionhead span{font-size:11px;color:var(--muted)}
+.panel{background:#101827;border:1px solid var(--line);border-radius:18px;padding:15px;margin-top:10px}
+button,.filelabel{border:0;border-radius:13px;background:linear-gradient(135deg,#54e0a1,#65c9f4);color:#06131a;font-weight:800;padding:13px 15px;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+button.secondary{background:#1b2a40;color:var(--txt);border:1px solid #30445f}button.ghost{background:transparent;border:1px solid #344760;color:var(--muted)}
+input[type=file]{display:none}.filelabel{width:100%;margin-top:10px}.muted{color:var(--muted);font-size:12px;line-height:1.5}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+.ballrow{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.ball{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;background:#e9f0fa;color:#101827;font-weight:900;font-size:12px;box-shadow:inset 0 -3px 0 #bbc8d8}.ball.red{background:#ed626d;color:white;box-shadow:inset 0 -3px 0 #b93d4c}
+.ticket{padding:13px 0;border-bottom:1px solid #26364d}.ticket:last-child{border:0}.ticket b{font-size:12px;color:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:10px 6px;border-bottom:1px solid #26364d}th{color:var(--muted);font-weight:600}
+.barline{height:8px;background:#24344a;border-radius:10px;overflow:hidden;margin-top:7px}.barline i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--cyan));border-radius:10px}
+nav{position:fixed;bottom:0;left:0;right:0;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:#0b1220ee;backdrop-filter:blur(20px);border-top:1px solid var(--line);display:flex;justify-content:space-around;z-index:8}
+nav button{background:none;color:var(--muted);padding:7px 10px;display:flex;flex-direction:column;gap:4px;font-size:10px;font-weight:600}nav button.active{color:var(--green)}nav .ico{font-size:18px}
+.view{display:none}.view.active{display:block}.notice{border-left:3px solid var(--gold);padding:10px 12px;background:#f6c96a12;border-radius:8px;color:#e8d8b2;font-size:12px;line-height:1.5}
+select{background:#172337;color:var(--txt);border:1px solid #344760;border-radius:10px;padding:10px;width:100%;margin:8px 0}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">69</div><div><h1>ML-69 Lab</h1><small>Laboratorio estadístico de Powerball</small></div></div></header>
+<main>
+<section id="home" class="view active">
+ <div class="hero"><div class="eyebrow">Sistema de análisis</div><h2>Los datos primero.<br>Las corazonadas después.</h2><p>Explora frecuencias, cobertura y resultados históricos. Ningún método puede predecir un sorteo independiente.</p></div>
+ <div class="grid">
+  <div class="card metric"><small>Sorteos cargados</small><strong id="drawCount">0</strong><em id="dateRange">Carga un CSV</em></div>
+  <div class="card metric"><small>Números blancos</small><strong>5 / 69</strong><em>Formato actual</em></div>
+  <div class="card metric"><small>Powerball</small><strong>1 / 26</strong><em>Bola roja</em></div>
+  <div class="card metric"><small>Combinaciones ML-69</small><strong>5</strong><em>Portafolio fijo</em></div>
+ </div>
+ <div class="section"><div class="sectionhead"><h3>Tu registro</h3><span id="fileStatus">Sin importar</span></div>
+  <div class="panel"><p class="muted">Importa un CSV con columnas de fecha, cinco bolas blancas y Powerball. El procesamiento ocurre en el navegador.</p><label class="filelabel" for="csvFile">＋ Importar historial CSV</label><input id="csvFile" type="file" accept=".csv,text/csv"><p class="muted" id="importMsg">El PDF no se procesa directamente aquí. Convierte el registro a CSV antes de importarlo.</p></div>
+ </div>
+ <div class="section"><div class="sectionhead"><h3>Combinaciones congeladas</h3><span>5 líneas · $10</span></div><div class="panel" id="tickets"></div></div>
+ <div class="section"><div class="notice">El historial describe lo ocurrido, no cambia las probabilidades del próximo sorteo. Juega solo dentro de un presupuesto que puedas permitirte perder.</div></div>
+</section>
+<section id="stats" class="view">
+ <div class="hero"><div class="eyebrow">Exploración</div><h2>Frecuencias históricas</h2><p>Conteos calculados sobre el CSV que importes. No son pronósticos.</p></div>
+ <div class="panel"><div class="sectionhead"><h3>Bolas blancas más frecuentes</h3><span id="whiteN">0 registros</span></div><div id="whiteFreq" class="muted">Importa un CSV para ver el análisis.</div></div>
+ <div class="panel"><div class="sectionhead"><h3>Powerball rojos</h3><span>1–26</span></div><div id="redFreq" class="muted">Sin datos.</div></div>
+ <div class="panel"><h3>Distribución par / impar</h3><div id="parity" class="muted">Sin datos.</div></div>
+</section>
+<section id="lab" class="view">
+ <div class="hero"><div class="eyebrow">Banco de pruebas</div><h2>Laboratorio de estrategias</h2><p>Compara cobertura y coincidencias observadas en el registro importado.</p></div>
+ <div class="panel"><h3>Ventana de análisis</h3><select id="window"><option value="100">Últimos 100 sorteos</option><option value="200" selected>Últimos 200 sorteos</option><option value="300">Últimos 300 sorteos</option></select><button id="runLab" style="width:100%">Analizar ventana</button><div id="labOut" class="muted" style="margin-top:12px">Carga un CSV para habilitar el análisis.</div></div>
+ <div class="panel"><div class="notice">Una comparación retrospectiva no es una prueba predictiva. Para validar una estrategia se necesita un backtest cronológico y un conjunto de evaluación no utilizado para elegirla.</div></div>
+</section>
+<section id="about" class="view">
+ <div class="hero"><div class="eyebrow">Acerca del proyecto</div><h2>ML-69 Lab</h2><p>Una herramienta experimental para estudiar datos de Powerball de forma transparente.</p></div>
+ <div class="panel"><h3>Reglas del experimento</h3><p class="muted">• Cinco números blancos distintos entre 1 y 69.<br>• Un Powerball entre 1 y 26.<br>• Cinco líneas fijas ML-69.<br>• Presupuesto de referencia: $10 por sorteo.<br>• Sin promesas de predicción ni rentabilidad.</p></div>
+ <div class="panel"><h3>Privacidad</h3><p class="muted">El CSV se procesa localmente en esta página. No se envía a un servidor mediante esta aplicación.</p></div>
+</section>
+</main>
+<nav>
+<button class="active" data-view="home"><span class="ico">⌂</span>Inicio</button>
+<button data-view="stats"><span class="ico">▥</span>Datos</button>
+<button data-view="lab"><span class="ico">⚗</span>Laboratorio</button>
+<button data-view="about"><span class="ico">ⓘ</span>Info</button>
+</nav>
+<script>
+const ML=[
+ {id:"ML01",w:[8,19,34,52,67],r:14},{id:"ML02",w:[11,24,38,49,63],r:21},
+ {id:"ML03",w:[5,27,42,56,69],r:9},{id:"ML04",w:[2,16,31,45,60],r:4},
+ {id:"ML05",w:[13,25,37,54,66],r:18}
+];
+let draws=[];
+const $=id=>document.getElementById(id);
+function balls(nums,red=false){return nums.map(n=>`<span class="ball ${red?'red':''}">${n}</span>`).join("")}
+function showTickets(){$("tickets").innerHTML=ML.map(t=>`<div class="ticket"><b>${t.id}</b><div class="ballrow">${balls(t.w)}${balls([t.r],true)}</div></div>`).join("")}
+showTickets();
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===b.dataset.view));}));
+function parseCSV(text){
+ const lines=text.replace(/^\uFEFF/,"").split(/\r?\n/).filter(x=>x.trim()); if(lines.length<2)throw Error("El CSV no contiene filas de datos.");
+ const sep=(lines[0].match(/;/g)||[]).length>(lines[0].match(/,/g)||[]).length?";":",";
+ const rows=lines.map(l=>l.split(sep).map(x=>x.trim().replace(/^"|"$/g,"")));
+ const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");
+ const headers=rows[0].map(norm);
+ const find=(patterns)=>headers.findIndex(h=>patterns.some(p=>h===p||h.includes(p)));
+ let wi=[find(["white1","n1","ball1","num1","winningnumber1"]),find(["white2","n2","ball2","num2","winningnumber2"]),find(["white3","n3","ball3","num3","winningnumber3"]),find(["white4","n4","ball4","num4","winningnumber4"]),find(["white5","n5","ball5","num5","winningnumber5"])];
+ let ri=find(["powerball","redball","pb","powerballnumber"]);
+ let di=find(["drawdate","date","drawingdate"]);
+ if(wi.some(x=>x<0)||ri<0){
+   const sample=rows[1]||[]; let numeric=sample.map((v,i)=>({i,n:Number(v)})).filter(x=>Number.isInteger(x.n));
+   if(numeric.length>=6){wi=numeric.slice(0,5).map(x=>x.i);ri=numeric[5].i;}
+ }
+ if(wi.some(x=>x<0)||ri<0)throw Error("No reconocí las columnas. Se necesitan 5 bolas blancas y una Powerball. Revisa los encabezados del CSV.");
+ const out=[];
+ rows.slice(1).forEach((r,idx)=>{let w=wi.map(i=>Number(r[i])),red=Number(r[ri]);if(w.length===5&&w.every(n=>Number.isInteger(n)&&n>=1&&n<=69)&&new Set(w).size===5&&Number.isInteger(red)&&red>=1&&red<=26)out.push({w,red,date:di>=0?r[di]:"Fila "+(idx+2)});});
+ if(!out.length)throw Error("No encontré sorteos válidos en formato 5/69 + 1/26.");
+ return out;
+}
+function freq(arr,max){let f=Array(max+1).fill(0);arr.forEach(n=>f[n]++);return f;}
+function renderFreq(el,f,max){let vals=Array.from({length:max},(_,i)=>({n:i+1,c:f[i+1]})).sort((a,b)=>b.c-a.c||a.n-b.n).slice(0,10);let top=vals[0]?.c||1;$(el).innerHTML=vals.map(x=>`<div style="margin:10px 0"><div style="display:flex;justify-content:space-between"><b>${x.n}</b><span>${x.c} apariciones</span></div><div class="barline"><i style="width:${100*x.c/top}%"></i></div></div>`).join("");}
+$("csvFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{draws=parseCSV(await f.text());$("drawCount").textContent=draws.length.toLocaleString("es-US");$("dateRange").textContent=draws[0].date+" → "+draws.at(-1).date;$("fileStatus").textContent="Registro cargado";$("importMsg").textContent=f.name+" · "+draws.length+" sorteos válidos";$("whiteN").textContent=draws.length+" sorteos";let wf=freq(draws.flatMap(d=>d.w),69),rf=freq(draws.map(d=>d.red),26);renderFreq("whiteFreq",wf,69);renderFreq("redFreq",rf,26);let odd=draws.reduce((a,d)=>a+d.w.filter(n=>n%2).length,0),total=draws.length*5;$("parity").innerHTML=`<p>Impares: <b>${(100*odd/total).toFixed(1)}%</b></p><div class="barline"><i style="width:${100*odd/total}%"></i></div><p>Pares: <b>${(100*(total-odd)/total).toFixed(1)}%</b></p>`;$("labOut").textContent="Registro listo. Ejecuta el análisis."; }catch(err){$("importMsg").textContent=err.message;$("fileStatus").textContent="Error de formato";}});
+$("runLab").addEventListener("click",()=>{if(!draws.length){$("labOut").textContent="Primero importa un CSV.";return;}let n=Math.min(Number($("window").value),draws.length),part=draws.slice(-n),wf=freq(part.flatMap(d=>d.w),69),rf=freq(part.map(d=>d.red),26);let hot=Array.from({length:69},(_,i)=>i+1).sort((a,b)=>wf[b]-wf[a]).slice(0,25),cold=Array.from({length:69},(_,i)=>i+1).sort((a,b)=>wf[a]-wf[b]).slice(0,25);let redHot=Array.from({length:26},(_,i)=>i+1).sort((a,b)=>rf[b]-rf[a]).slice(0,5);$("labOut").innerHTML=`<p><b>Ventana:</b> ${n} sorteos</p><p><b>25 blancos más frecuentes:</b><br>${hot.join(", ")}</p><p><b>25 blancos menos frecuentes:</b><br>${cold.join(", ")}</p><p><b>5 rojos más frecuentes:</b><br>${redHot.join(", ")}</p><p class="muted">Estos grupos describen la ventana seleccionada. No tienen mayor probabilidad matemática en el próximo sorteo.</p>`;});
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>

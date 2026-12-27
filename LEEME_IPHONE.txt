@@ -1,0 +1,22 @@
+ML-69 LAB PARA IPHONE
+
+Contenido:
+- index.html: aplicación web
+- manifest.webmanifest: configuración instalable
+- sw.js: caché para uso offline
+- iconos: icon-192.png e icon-512.png
+
+INSTALACIÓN EN IPHONE
+1. Publica todos estos archivos en un alojamiento HTTPS (por ejemplo GitHub Pages).
+2. Abre la dirección HTTPS en Safari en el iPhone.
+3. Pulsa Compartir > Añadir a pantalla de inicio.
+4. Abre ML-69 Lab desde el nuevo icono.
+
+IMPORTAR DATOS
+La versión actual importa CSV en formato 5/69 + 1/26. El CSV se procesa localmente en el navegador. Si el archivo tiene encabezados no estándar, puede ser necesario adaptar el mapeo de columnas.
+
+NOTAS
+- No procesa PDF directamente.
+- Las frecuencias históricas no predicen sorteos futuros.
+- No se conecta a Powerball ni descarga resultados automáticamente.
+- No se garantiza rentabilidad ni ventaja estadística.
