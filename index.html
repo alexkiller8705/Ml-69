@@ -59,6 +59,7 @@ select{background:#172337;color:var(--txt);border:1px solid #344760;border-radiu
 <section id="lab" class="view">
  <div class="hero"><div class="eyebrow">Banco de pruebas</div><h2>Laboratorio de estrategias</h2><p>Compara cobertura y coincidencias observadas en el registro importado.</p></div>
  <div class="panel"><h3>Ventana de análisis</h3><select id="window"><option value="100">Últimos 100 sorteos</option><option value="200" selected>Últimos 200 sorteos</option><option value="300">Últimos 300 sorteos</option></select><button id="runLab" style="width:100%">Analizar ventana</button><div id="labOut" class="muted" style="margin-top:12px">Carga un CSV para habilitar el análisis.</div></div>
+ <div class="panel" id="generatorPanel"><div class="sectionhead"><h3>Generador ML-69</h3><span>300 + 100 sorteos</span></div><p class="muted">Crea cinco líneas diversificadas: calientes, intermedios y fríos. Usa los últimos 300 sorteos como base y los últimos 100 como contraste.</p><button id="generate" style="width:100%">✦ Generar 5 combinaciones</button><div id="generated" class="muted" style="margin-top:12px">Importa el CSV y genera tus primeras combinaciones.</div><p class="muted">La frecuencia histórica no aumenta la probabilidad de salir. Las cinco líneas cuestan $10.</p></div>
  <div class="panel"><div class="notice">Una comparación retrospectiva no es una prueba predictiva. Para validar una estrategia se necesita un backtest cronológico y un conjunto de evaluación no utilizado para elegirla.</div></div>
 </section>
 <section id="about" class="view">
@@ -103,9 +104,26 @@ function parseCSV(text){
  const out=[];
  rows.slice(1).forEach((r,idx)=>{let w=wi.map(i=>Number(r[i])),red=Number(r[ri]);if(w.length===5&&w.every(n=>Number.isInteger(n)&&n>=1&&n<=69)&&new Set(w).size===5&&Number.isInteger(red)&&red>=1&&red<=26)out.push({w,red,date:di>=0?r[di]:"Fila "+(idx+2)});});
  if(!out.length)throw Error("No encontré sorteos válidos en formato 5/69 + 1/26.");
+ out.sort((a,b)=>{const da=Date.parse(a.date),db=Date.parse(b.date);return Number.isFinite(da)&&Number.isFinite(db)?da-db:0;});
  return out;
 }
 function freq(arr,max){let f=Array(max+1).fill(0);arr.forEach(n=>f[n]++);return f;}
+function rankPool(f,max){return Array.from({length:max},(_,i)=>i+1).sort((a,b)=>f[b]-f[a]||a-b);}
+function generatePortfolio(){
+ if(draws.length<100){$("generated").textContent="Necesitas importar al menos 100 sorteos válidos.";return;}
+ const base=draws.slice(-Math.min(300,draws.length)),recent=draws.slice(-Math.min(100,draws.length));
+ const bf=freq(base.flatMap(d=>d.w),69),rf=freq(recent.flatMap(d=>d.w),69),br=freq(base.map(d=>d.red),26);
+ const score=n=>bf[n]*0.65+rf[n]*0.35;
+ const ranked=Array.from({length:69},(_,i)=>i+1).sort((a,b)=>score(b)-score(a)||a-b);
+ const hot=ranked.slice(0,20),mid=ranked.slice(20,45),cold=ranked.slice(45);
+ const redRank=rankPool(br,26); const lines=[]; const used=new Set();
+ const pick=(pool,count,avoid)=>{const candidates=pool.filter(n=>!avoid.has(n));const chosen=[];for(const n of candidates){if(chosen.length===count)break;chosen.push(n);}return chosen;};
+ const recipes=[[3,2,0],[3,1,1],[2,2,1],[2,1,2],[1,2,2]];
+ recipes.forEach((recipe,i)=>{let chosen=new Set();const groups=[hot,mid,cold];recipe.forEach((count,g)=>pick(groups[g],count,chosen).forEach(n=>chosen.add(n)));if(chosen.size<5)ranked.forEach(n=>{if(chosen.size<5)chosen.add(n)});let whites=[...chosen].sort((a,b)=>a-b);lines.push({w:whites,r:redRank[i]});});
+ $("generated").innerHTML=`<p><b>Base:</b> ${base.length} sorteos · <b>Contraste:</b> ${recent.length} sorteos</p>`+lines.map((t,i)=>`<div class="ticket"><b>ML69-G${String(i+1).padStart(2,'0')}</b><div class="ballrow">${balls(t.w)}${balls([t.r],true)}</div></div>`).join('')+`<button class="secondary" id="copyGenerated" style="width:100%;margin-top:10px">Copiar combinaciones</button>`;
+ $("copyGenerated").addEventListener("click",()=>{const txt=lines.map((t,i)=>`ML69-G${i+1}: ${t.w.join(", ")} | PB ${t.r}`).join("\n");if(navigator.clipboard?.writeText)navigator.clipboard.writeText(txt).then(()=>$("copyGenerated").textContent="Copiado").catch(()=>$("copyGenerated").textContent="No se pudo copiar");else $("copyGenerated").textContent="Copia manualmente las líneas";});
+}
+$("generate").addEventListener("click",generatePortfolio);
 function renderFreq(el,f,max){let vals=Array.from({length:max},(_,i)=>({n:i+1,c:f[i+1]})).sort((a,b)=>b.c-a.c||a.n-b.n).slice(0,10);let top=vals[0]?.c||1;$(el).innerHTML=vals.map(x=>`<div style="margin:10px 0"><div style="display:flex;justify-content:space-between"><b>${x.n}</b><span>${x.c} apariciones</span></div><div class="barline"><i style="width:${100*x.c/top}%"></i></div></div>`).join("");}
 $("csvFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{draws=parseCSV(await f.text());$("drawCount").textContent=draws.length.toLocaleString("es-US");$("dateRange").textContent=draws[0].date+" → "+draws.at(-1).date;$("fileStatus").textContent="Registro cargado";$("importMsg").textContent=f.name+" · "+draws.length+" sorteos válidos";$("whiteN").textContent=draws.length+" sorteos";let wf=freq(draws.flatMap(d=>d.w),69),rf=freq(draws.map(d=>d.red),26);renderFreq("whiteFreq",wf,69);renderFreq("redFreq",rf,26);let odd=draws.reduce((a,d)=>a+d.w.filter(n=>n%2).length,0),total=draws.length*5;$("parity").innerHTML=`<p>Impares: <b>${(100*odd/total).toFixed(1)}%</b></p><div class="barline"><i style="width:${100*odd/total}%"></i></div><p>Pares: <b>${(100*(total-odd)/total).toFixed(1)}%</b></p>`;$("labOut").textContent="Registro listo. Ejecuta el análisis."; }catch(err){$("importMsg").textContent=err.message;$("fileStatus").textContent="Error de formato";}});
 $("runLab").addEventListener("click",()=>{if(!draws.length){$("labOut").textContent="Primero importa un CSV.";return;}let n=Math.min(Number($("window").value),draws.length),part=draws.slice(-n),wf=freq(part.flatMap(d=>d.w),69),rf=freq(part.map(d=>d.red),26);let hot=Array.from({length:69},(_,i)=>i+1).sort((a,b)=>wf[b]-wf[a]).slice(0,25),cold=Array.from({length:69},(_,i)=>i+1).sort((a,b)=>wf[a]-wf[b]).slice(0,25);let redHot=Array.from({length:26},(_,i)=>i+1).sort((a,b)=>rf[b]-rf[a]).slice(0,5);$("labOut").innerHTML=`<p><b>Ventana:</b> ${n} sorteos</p><p><b>25 blancos más frecuentes:</b><br>${hot.join(", ")}</p><p><b>25 blancos menos frecuentes:</b><br>${cold.join(", ")}</p><p><b>5 rojos más frecuentes:</b><br>${redHot.join(", ")}</p><p class="muted">Estos grupos describen la ventana seleccionada. No tienen mayor probabilidad matemática en el próximo sorteo.</p>`;});
